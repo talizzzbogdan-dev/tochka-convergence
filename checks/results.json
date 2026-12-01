@@ -1,0 +1,19 @@
+{
+  "departments": 13,
+  "unique": 13,
+  "expectedOrder": true,
+  "missing": [],
+  "videoSizes": {
+    "hero": 10738473,
+    "immersion": 12472626
+  },
+  "expectedAttachmentSizes": true,
+  "jsSyntax": "pass",
+  "browserVisualReview": "blocked: local preview connection refused",
+  "published": false,
+  "generatedMedia": 0,
+  "htmlIds": "pass",
+  "internalAnchors": "pass",
+  "httpRangeFullPrefixSuffixAnd416": "pass",
+  "bothVideoDecode": "pass"
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="ТОЧКА — экосистема для роста людей, бизнеса и идей. 13 направлений. Одна экосистема.">
+  <title>ТОЧКА — CONVERGENCE / IMMERSION</title>
+  <link rel="preload" href="assets/media-01.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="departments.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ecosystem">Перейти к направлениям</a>
+  <header class="header" id="header">
+    <a class="brand" href="#home" aria-label="ТОЧКА — главная"><img src="assets/wordmark.svg" alt="ТОЧКА" width="124" height="26"></a>
+    <nav aria-label="Главная навигация"><a href="#ecosystem">Экосистема</a><a href="#about">О нас</a><a href="#contact">Контакты</a></nav>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <main>
+    <section class="scene hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-motion" aria-hidden="true">
+        <video class="hero-video is-front" muted playsinline autoplay preload="auto" poster="assets/hero-poster.png"><source src="assets/hero.mp4" type="video/mp4"></video>
+        <video class="hero-video" muted playsinline preload="none" poster="assets/hero-poster.png"><source src="assets/hero.mp4" type="video/mp4"></video>
+      </div>
+      <div class="hero-shade"></div><div class="frame" aria-hidden="true"></div>
+      <div class="hero-aside"><span class="short-rule"></span><span>01 / 13</span><p>Экосистема<br>бизнеса<br>и проектов</p></div>
+      <div class="hero-copy"><h1 id="hero-title"><span>Больше,</span><span>чем бизнес.</span></h1><p>13 направлений. Одна экосистема.</p><a class="outline-button" href="#ecosystem">Исследовать экосистему <span aria-hidden="true">⟶</span></a></div>
+      <footer class="hero-foot"><div><span>Технологии</span><span>Люди</span><span>Бренды</span><span>Результат</span></div><div class="motion-marks" aria-hidden="true"><i></i><i></i><i></i></div></footer>
+    </section>
+    <section class="immersion" id="immersion" aria-label="Погружение в экосистему">
+      <div class="immersion-stage"><video id="flight" muted playsinline preload="none" poster="assets/immersion-1.jpg"><source src="assets/immersion.mp4" type="video/mp4"></video><div class="flight-shade"></div><div class="immersion-label"><p>Внутри экосистемы</p><div class="motion-marks" aria-hidden="true"><i></i><i></i><i></i></div></div><a class="flight-skip" href="#ecosystem">Перейти к направлениям <span aria-hidden="true">⟶</span></a></div>
+    </section>
+    <section class="scene ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="catalog-heading"><div><h2 id="ecosystem-title">Экосистема ТОЧКИ</h2><p id="catalog-description">13 направлений, которые усиливают друг друга</p></div><div class="mode-switch" role="group" aria-label="Режим каталога"><button data-mode="experience" aria-pressed="true">EXPERIENCE</button><button data-mode="index" aria-pressed="false">INDEX</button></div></div>
+      <div id="experience"><div class="gallery" tabindex="0" role="region" aria-label="Галерея направлений. Используйте стрелки влево и вправо"><div class="panels" id="panels"></div></div><div class="catalog-floor" aria-hidden="true"></div><div class="gallery-bottom"><span id="gallery-position" class="sr-only" aria-live="polite">01 / 13</span><div class="gallery-progress" aria-hidden="true"><i></i></div><div class="gallery-arrows"><button class="square-button" id="gallery-prev" aria-label="Предыдущее направление">←</button><button class="square-button" id="gallery-next" aria-label="Следующее направление">→</button></div></div></div>
+      <div id="index" hidden><div class="index-grid" id="index-grid"></div></div>
+    </section>
+    <section class="scene about" id="about" aria-labelledby="about-title">
+      <div class="frame" aria-hidden="true"></div><div class="about-art" aria-hidden="true"></div>
+      <div class="about-copy"><div><p class="eyebrow">О нас</p><h2 id="about-title">Экосистема<br>для роста людей,<br>бизнеса и идей.</h2></div><p class="about-description">ТОЧКА — это объединение продуктов, команд и ресурсов. Мы создаём, запускаем и масштабируем проекты в разных сферах: от маркетинга и продаж до технологий, медиа и собственных бизнесов.</p></div>
+    </section>
+    <section class="scene contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-art" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
+      <div class="contact-copy"><p class="eyebrow">Контакты</p><h2 id="contact-title">Обсудим<br>ваш проект.</h2><p>Расскажите о задаче, и мы подберём<br>нужные направления экосистемы.</p><button class="outline-button" id="contact-open" aria-expanded="false" aria-controls="contact-options">Связаться <span aria-hidden="true">⟶</span></button><div id="contact-options" hidden><div class="contact-types" role="group" aria-label="Тема обращения"><button aria-pressed="true" data-topic="Проект">Проект</button><button aria-pressed="false" data-topic="Сотрудничество">Сотрудничество</button><button aria-pressed="false" data-topic="Партнёрство">Партнёрство</button><button aria-pressed="false" data-topic="Работа в ТОЧКЕ">Работа</button></div><a href="https://t.me/pluuuto" target="_blank" rel="noopener" id="telegram-link">Написать в Telegram ⟶</a><a href="mailto:talizzzbogdan@gmail.com?subject=Проект" id="email-link">Написать на почту ⟶</a></div></div>
+      <div class="contact-marks motion-marks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+  </main>
+  <dialog id="division" aria-labelledby="division-name"><div class="division-scene"><div class="division-art" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div><button class="back-button" id="division-back" aria-label="Вернуться в каталог">←</button><span class="division-number"></span><div class="division-copy"><p id="division-name"></p><h2 id="division-title"></h2><p id="division-description"></p><div id="division-actions"></div></div><div class="division-nav"><button class="square-button" id="division-prev" aria-label="Предыдущее подразделение">←</button><button class="square-button" id="division-next" aria-label="Следующее подразделение">→</button></div></div></dialog>
+  <dialog id="menu" aria-labelledby="menu-title"><div class="frame" aria-hidden="true"></div><a class="brand" href="#home"><img src="assets/wordmark.svg" alt="ТОЧКА" width="124" height="26"></a><button class="menu-close square-button" aria-label="Закрыть меню">×</button><div class="menu-content"><nav aria-label="Разделы сайта"><h2 id="menu-title" class="sr-only">Меню</h2><a href="#ecosystem">Экосистема</a><a href="#ecosystem" data-index-link>Все направления</a><a href="#about">О нас</a><a href="#contact">Контакты</a></nav><div class="menu-divisions" id="menu-divisions"></div></div><a class="menu-contact" href="https://t.me/pluuuto" target="_blank" rel="noopener">Связаться в Telegram ⟶</a></dialog>
+  <noscript><div class="no-script">Для интерактивного каталога включите JavaScript. <a href="https://tocchhka.pro/">ТОЧКА.PRO</a> · <a href="https://talizzzbogdan-dev.github.io/brend-/">ТОЧКА.BRANDS</a> · <a href="https://tocchhka.pro/sales/">ТОЧКА.SALES</a> · <a href="https://t.me/pluuuto">Связаться</a></div></noscript>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "master": {
+    "source": "/Users/bogdan/Downloads/Кинематографичная экосистема ТОЧКИ.png",
+    "dimensions": [1672, 941],
+    "role": "Approved nine-screen visual supplied by the user"
+  },
+  "hero": {
+    "source": "/Users/bogdan/Downloads/kling_20261202_VIDEO_Single_con_812_0 (1).mp4",
+    "attachment_library_file_id": "libfile_0543b4208e5c81919a6af236631d743f",
+    "size_bytes": 10738473,
+    "processing": "Original video copied without recompression"
+  },
+  "immersion": {
+    "source": "/Users/bogdan/Downloads/kling_20261202_VIDEO_A_single_c_871_0.mp4",
+    "attachment_library_file_id": "libfile_9ba04a8167148191aa737b6d98516448",
+    "size_bytes": 12472626,
+    "processing": "Original video copied without recompression"
+  },
+  "previous_source": "/Users/bogdan/Documents/Codex/2026-12-01/new-chat-2/work/convergence-v2",
+  "reused": ["departments.js", "assets/wordmark.svg", "assets/media-01.woff2", "assets/media-02.woff2"],
+  "master_crops_xywh": {
+    "sphere.png": [1211, 158, 49, 49],
+    "sphere-quiet.png": [1330, 163, 48, 50],
+    "sphere-silver.png": [1523, 162, 48, 48],
+    "media-scene.png": [280, 374, 262, 250],
+    "about-landscape.png": [1138, 533, 522, 91],
+    "catalog-floor.png": [1150, 281, 500, 22]
+  },
+  "media_scene_processing": "Existing baked-in slide counter covered with dark background; live interface counter is rendered in HTML",
+  "stills": {"hero-0.jpg": "hero.mp4 at 0 seconds", "hero-3.jpg": "hero.mp4 at 4.8 seconds", "immersion-1.jpg": "immersion.mp4 at 3 seconds"},
+  "new_generations": 0,
+  "published": false,
+  "visual_review": "Pending reachable local browser preview"
+}
