@@ -1,0 +1,132 @@
+[
+  {
+    "file": "ARTIFACT_01.png",
+    "width": 1312,
+    "height": 1199,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1978048,
+    "sha256": "51b7671494531fd4f9e1b47e955ef2f1fde0571daddd789038b3aa50af070d52",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_02.png",
+    "width": 1086,
+    "height": 1448,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1490163,
+    "sha256": "63e0d7143ef744e51cf034da2031ad573cfaa3f849bb8dc7e5c39e7509d94ebd",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_03.png",
+    "width": 1086,
+    "height": 1448,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1656562,
+    "sha256": "0517aab12d647dbfcbf56f5f0264ac7519c413ddbcb663ee8332070221e2d42b",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_04.png",
+    "width": 1536,
+    "height": 1024,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1987632,
+    "sha256": "c043894e981dca6f44f0a315175c5cd72e16ccdb84ea67b68cad9ea364c9c88c",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_05.png",
+    "width": 1536,
+    "height": 1024,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 2292364,
+    "sha256": "08a0d1ed976302073f063bdf7de4aa95b5bb8ea1e33c96ee969e2eca043c1302",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_06.png",
+    "width": 1448,
+    "height": 1086,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1825904,
+    "sha256": "275302b5ed5ca06ce2bd7f9b59613596c028995d90f3a439f632968ebc4bb0eb",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_07.png",
+    "width": 1536,
+    "height": 1024,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 2044208,
+    "sha256": "eb944ecec7412df5094bc500e142da668ee6d64dd26adb091155e8b93aec170f",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_08.png",
+    "width": 1448,
+    "height": 1086,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 2498810,
+    "sha256": "afb88f71cfed5546e60121437b7985091158e52fd1c338a40a1b3d07dd910e9e",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_09.png",
+    "width": 1448,
+    "height": 1086,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1682998,
+    "sha256": "3288a2ff0c72663d925c50d90040c44b841de414f452bb26646cc929d3b79a70",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_10.png",
+    "width": 1672,
+    "height": 941,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1003387,
+    "sha256": "7f79b65bab7fa710f6ec0955fe3c95cf12ad4b7322333aa5900226b382c0c865",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_11.png",
+    "width": 1448,
+    "height": 1086,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1666253,
+    "sha256": "9eb38a12487339ed40c48901e7d39d5306ca66a3005e64e8f6b7de56fe35e620",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_12.png",
+    "width": 1448,
+    "height": 1086,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1935961,
+    "sha256": "fac921669929fbb23cc9d01533576bfeb73810a467bd44b66eecd6e133a00822",
+    "duplicate_of": null
+  },
+  {
+    "file": "ARTIFACT_13.png",
+    "width": 1455,
+    "height": 1081,
+    "depth": 8,
+    "color_type": 6,
+    "bytes": 1541843,
+    "sha256": "170c918b1c31dc971761bb15e26425e27d8cef6e296ac8eb978d8023fc5e82fc",
+    "duplicate_of": null
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "lcp": 1200,
+  "cls": 0,
+  "longTasks": 0,
+  "maxEventDuration": null,
+  "version": "V3",
+  "conditions": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ],
+    "reducedMotion": false
+  },
+  "resources": [
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/assets/media-01.woff2",
+      "transferSize": 16178,
+      "decodedBodySize": 15860,
+      "duration": 336
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/refinement.css",
+      "transferSize": 3630,
+      "decodedBodySize": 10130,
+      "duration": 321.69999999552965
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/styles.css",
+      "transferSize": 6445,
+      "decodedBodySize": 19934,
+      "duration": 358.8999999985099
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/assets/hero-poster.webp",
+      "transferSize": 0,
+      "decodedBodySize": 0,
+      "duration": 441.69999999552965
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/assets/wordmark.svg",
+      "transferSize": 930,
+      "decodedBodySize": 1134,
+      "duration": 724.6000000014901
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/diagnostics.js",
+      "transferSize": 1245,
+      "decodedBodySize": 1677,
+      "duration": 727.6000000014901
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/app.js",
+      "transferSize": 7273,
+      "decodedBodySize": 19237,
+      "duration": 729.2999999970198
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/artifacts.js",
+      "transferSize": 3646,
+      "decodedBodySize": 13679,
+      "duration": 760.6999999955297
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/departments.js",
+      "transferSize": 3254,
+      "decodedBodySize": 9499,
+      "duration": 821.3999999985099
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/media.js",
+      "transferSize": 2822,
+      "decodedBodySize": 6850,
+      "duration": 865.6999999955297
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/assets/media-02.woff2",
+      "transferSize": 34069,
+      "decodedBodySize": 33760,
+      "duration": 415.3999999985099
+    },
+    {
+      "name": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/assets/immersion-poster.webp",
+      "transferSize": 0,
+      "decodedBodySize": 0,
+      "duration": 380.6000000014901
+    }
+  ],
+  "videos": [
+    {
+      "media": "hero",
+      "loaded": true,
+      "paused": false,
+      "time": 0.0002,
+      "quality": 0,
+      "error": null
+    },
+    {
+      "media": "immersion",
+      "loaded": false,
+      "paused": true,
+      "time": 0,
+      "quality": 0,
+      "error": null
+    },
+    {
+      "media": "beyond-the-horizon",
+      "loaded": false,
+      "paused": true,
+      "time": 0,
+      "quality": 0,
+      "error": null
+    }
+  ]
+}

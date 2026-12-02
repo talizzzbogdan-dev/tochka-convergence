@@ -1,0 +1,135 @@
+{
+  "commit": "0216a104cb02d49ba25291d6d1bb66741d09e0fd",
+  "results": [
+    {
+      "name": "ТОЧКА.PRO",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/pro.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.BRANDS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/brands.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.SALES",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/sales.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.DATA",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/data.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.BUILD",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/build.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.LAUNCH",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/launch.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.HOLD",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/hold.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.HR",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/hr.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.OPS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/ops.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.CORE",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/core.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.LEADS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/leads.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.MEDIA",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/media.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.NETWORK",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/0216a104cb02d49ba25291d6d1bb66741d09e0fd/assets/artifacts/hd/network.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    }
+  ]
+}

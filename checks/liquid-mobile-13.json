@@ -1,0 +1,139 @@
+{
+  "commit": "d3b0443ce33c454862338e2bd1e3f45447943b46",
+  "viewport": [
+    390,
+    844
+  ],
+  "results": [
+    {
+      "name": "ТОЧКА.PRO",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/pro.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.BRANDS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/brands.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.SALES",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/sales.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.DATA",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/data.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.BUILD",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/build.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.LAUNCH",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/launch.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.HOLD",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/hold.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.HR",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/hr.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.OPS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/ops.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.CORE",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/core.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.LEADS",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/leads.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.MEDIA",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/media.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    },
+    {
+      "name": "ТОЧКА.NETWORK",
+      "image": {
+        "height": 1024,
+        "src": "https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/d3b0443ce33c454862338e2bd1e3f45447943b46/assets/artifacts/hd/network.webp",
+        "width": 1024
+      },
+      "closed": true,
+      "transferCount": 0
+    }
+  ]
+}
