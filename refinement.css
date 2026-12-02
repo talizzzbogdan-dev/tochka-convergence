@@ -46,7 +46,7 @@ dialog[open]{animation:none}.division-art{transition:opacity .4s ease}
 .is-paused *{animation-play-state:paused!important}
 .ecosystem:not(.is-visible) .panel-orb{animation-play-state:paused!important}
 .header.is-hidden:focus-within{opacity:1;pointer-events:auto}
-html{scrollbar-gutter:stable}body{overflow-x:clip}
+html{scrollbar-gutter:stable;scroll-behavior:auto}body{overflow-x:clip}
 .scene{min-height:min(650px,100svh)}
 #division{overflow-y:auto}.division-scene{min-height:min(650px,100svh)}
 .finale-stage{isolation:isolate;min-height:min(620px,100svh)}
