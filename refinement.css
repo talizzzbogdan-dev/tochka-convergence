@@ -20,7 +20,7 @@
 .panel-content,.panel-num{transform:skewX(9deg)}
 .gallery-progress{height:2px;background:#58657966}.gallery-progress i{height:2px;top:0;width:18.1818%}
 .index-item img.is-artifact{border-radius:0;mix-blend-mode:normal}
-.about-art{height:39%;inset:auto 0 0;background-image:var(--landscape,none);background-size:100% auto;mask-image:linear-gradient(transparent,#000 40%);transform:translateY(var(--landscape-y,0px));transition:transform .15s linear}
+.about-art{height:39%;inset:auto 0 0;background-image:var(--landscape,none);background-size:cover;mask-image:linear-gradient(transparent,#000 65%);transform:translateY(var(--landscape-y,0px));transition:transform .15s linear}
 .about-copy>div,.about-description{opacity:1;transform:none}
 @media(prefers-reduced-motion:no-preference){.about:not(.is-visible) .about-copy>div,.about:not(.is-visible) .about-description{opacity:0;transform:translateY(25px)}.about-copy>div{transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease)}.about-description{transition:opacity .9s .18s var(--motion-ease),transform .9s .18s var(--motion-ease)}}
 dialog[open]{animation:none}.division-art{transition:opacity .4s ease}

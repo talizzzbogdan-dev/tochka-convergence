@@ -94,9 +94,9 @@
   const preload = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     const v = e.target.querySelector('video');
-    if (v) { prepare(v); if (e.target.id !== 'home' && e.intersectionRatio > 0) load(v); }
+    if (v) prepare(v);
     if (e.target.id === 'about') {
-      $('.about-art').style.setProperty('--landscape', 'url("assets/about-landscape.png")'); prepare(gate);
+      $('.about-art').style.setProperty('--landscape', 'url("assets/about-landscape.png")'); load(gate);
     }
   }), { rootMargin: '20% 0px', threshold: [0, .01] });
   ['home', 'immersion', 'about', 'contact'].forEach(id => preload.observe($('#' + id)));

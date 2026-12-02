@@ -11,7 +11,7 @@
   const artifact = i => window.TOCHKA_ARTIFACTS?.available ? window.TOCHKA_ARTIFACTS.items[i] : null;
   const orb = i => artifact(i)?.src || 'assets/' + (i % 3 === 0 ? 'sphere.png' : i % 3 === 1 ? 'sphere-quiet.png' : 'sphere-silver.png');
   let active = 0, mode = 'experience', returnFocus = null;
-  let closing = false, transition = null, originScroll = null, historyOwned = false, pendingAfterClose = null;
+  let closing = false, transition = null, originScroll = null, historyOwned = false, pendingAfterClose = null, requestedIndex = null, scrollIdle = 0;
   const motion = () => ({duration: reduce.matches ? 0 : 650, easing: 'cubic-bezier(.22,.7,.2,1)'});
   const modalState = () => { const open = !!document.querySelector('dialog[open]'); document.body.classList.toggle('modal-open', open); window.dispatchEvent(new CustomEvent('tochka:modal', {detail:{open}})); };
   const cancelTransition = () => { transition?.cancel(); transition = null; document.querySelectorAll('.artifact-transfer').forEach(el => el.remove()); };
@@ -45,7 +45,7 @@
     $('#gallery-position').textContent = `${String(active + 1).padStart(2, '0')} / 13`;
     $('.gallery-progress i').style.transform = `translateX(${active / 12 * 450}%)`;
     $('#gallery-prev').disabled = active === 0; $('#gallery-next').disabled = active === 12;
-    if (scroll) gallery.scrollTo({left: panelEls[active].offsetLeft, behavior: reduce.matches || division.open ? 'instant' : 'smooth'});
+    if (scroll) {requestedIndex=active;gallery.scrollTo({left: panelEls[active].offsetLeft, behavior: reduce.matches || division.open ? 'instant' : 'smooth'});}
   }
   function setMode(next) {
     mode = next;
@@ -70,12 +70,15 @@
   });
   let scrollFrame;
   gallery.addEventListener('scroll', () => {cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(() => {
+    if(requestedIndex!==null){clearTimeout(scrollIdle);scrollIdle=setTimeout(()=>{requestedIndex=null;},120);return;}
     const left = gallery.scrollLeft;
     const nearest = panelEls.reduce((best,p,i) => Math.abs(p.offsetLeft-left) < Math.abs(panelEls[best].offsetLeft-left) ? i : best, 0);
     if (nearest !== active) setActive(nearest, false);
   });}, {passive:true});
+  gallery.addEventListener('scrollend',()=>{requestedIndex=null;});
+  gallery.addEventListener('wheel',()=>{requestedIndex=null;},{passive:true});
   const drag = {down:false,moved:false,x:0,left:0};
-  gallery.addEventListener('pointerdown', e => {if(e.pointerType!=='mouse'||e.button!==0)return;drag.down=true;drag.moved=false;drag.x=e.clientX;drag.left=gallery.scrollLeft;});
+  gallery.addEventListener('pointerdown', e => {if(e.pointerType!=='mouse'||e.button!==0)return;requestedIndex=null;drag.down=true;drag.moved=false;drag.x=e.clientX;drag.left=gallery.scrollLeft;});
   window.addEventListener('pointermove', e => {if(!drag.down)return;const delta=e.clientX-drag.x;if(Math.abs(delta)>6){drag.moved=true;gallery.classList.add('is-dragging');}if(drag.moved)gallery.scrollLeft=drag.left-delta;});
   window.addEventListener('pointercancel', () => {drag.down=false;drag.moved=false;gallery.classList.remove('is-dragging');});
   window.addEventListener('pointerup', () => {if(!drag.down)return;drag.down=false;gallery.classList.remove('is-dragging');if(drag.moved){setActive(active);setTimeout(()=>drag.moved=false,0);}});
@@ -158,12 +161,14 @@
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();populateDivision(active+(e.key==='ArrowRight'?1:-1));}
   });
   window.addEventListener('popstate',e=>{
+    if(!division.open&&originScroll)window.scrollTo({top:originScroll.y,behavior:'instant'});
     if(pendingAfterClose){const callback=pendingAfterClose;pendingAfterClose=null;callback();return;}
     if(division.open){if(Number.isInteger(e.state?.tochkaDivision))populateDivision(e.state.tochkaDivision);else closeDivision(true);}
     else if(Number.isInteger(e.state?.tochkaDivision)){historyOwned=true;openDivision(e.state.tochkaDivision);}
   });
   division.addEventListener('close',()=>{
     modalState();
+    if(originScroll)window.scrollTo({top:originScroll.y,behavior:'instant'});
     if(originScroll&&active===originScroll.index)gallery.scrollLeft=originScroll.x;
     const target=returnFocus?.matches('.panel,.index-item')?(mode==='index'?$$('.index-item')[active]:panelEls[active]):returnFocus;
     target?.focus({preventScroll:true});
