@@ -73,6 +73,7 @@
   });
   let scrollFrame;
   gallery.addEventListener('scroll', () => {cancelAnimationFrame(scrollFrame);scrollFrame=requestAnimationFrame(() => {
+    if(division.open||closing)return;
     if(requestedIndex!==null){clearTimeout(scrollIdle);scrollIdle=setTimeout(()=>{requestedIndex=null;},120);return;}
     const left = gallery.scrollLeft;
     const nearest = panelEls.reduce((best,p,i) => Math.abs(p.offsetLeft-left) < Math.abs(panelEls[best].offsetLeft-left) ? i : best, 0);
@@ -135,6 +136,7 @@
   function openDivision(i, source) {
     if(division.open){populateDivision(i);return;}
     returnFocus=source||document.activeElement;closing=false;
+    gallery.scrollTo({left:gallery.scrollLeft,behavior:'instant'});requestedIndex=null;
     originScroll={y:scrollY,x:gallery.scrollLeft,index:active};
     populateDivision(i);
     division.showModal();modalState();
