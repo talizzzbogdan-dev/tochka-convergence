@@ -28,7 +28,7 @@
     panels.append(b);
     const entry = document.createElement('button');
     entry.className = 'index-item'; entry.dataset.department = d.id;
-    entry.innerHTML = `<img class="${artifact(i)?'is-artifact':''}" src="${orb(i)}" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>ТОЧКА.${d.name}</strong><small>${labels[i]}</small></span><span class="item-arrow" aria-hidden="true">⟶</span>`;
+    entry.innerHTML = `<img class="${artifact(i)?'is-artifact':''}" data-index-src="${orb(i)}" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>ТОЧКА.${d.name}</strong><small>${labels[i]}</small></span><span class="item-arrow" aria-hidden="true">⟶</span>`;
     entry.setAttribute('aria-label', `${d.num} — ТОЧКА.${d.name}. ${short[i]}. Открыть`);
     entry.addEventListener('click', () => openDivision(i, entry));
     if(!artifact(i))entry.querySelector('img')?.remove();
@@ -54,6 +54,7 @@
     mode = next;
     const isIndex = mode === 'index';
     $('#experience').hidden = isIndex; $('#index').hidden = !isIndex;
+    if(isIndex)$$('img[data-index-src]',$('#index')).forEach(img=>{img.src=img.dataset.indexSrc;delete img.dataset.indexSrc;});
     $('#ecosystem').classList.toggle('is-index', isIndex);
     $('#ecosystem-title').textContent = isIndex ? 'Все направления' : 'Экосистема ТОЧКИ';
     $('#catalog-description').textContent = isIndex ? 'Полный список подразделений экосистемы' : '13 направлений, которые усиливают друг друга';
