@@ -19,9 +19,9 @@
 
 ## Статус и проверка
 
-Текущая версия **не объявлена завершённой**. Подробности и R01–R13: [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+Текущая версия **готова к визуальному рассмотрению пользователем**. Подробности и R01–R13: [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
-LIQUID_ARTIFACTS.zip обнаружен в исходных материалах, но его перенос заблокирован DNS рабочей среды. Интеграция и карта 13 объектов ещё не выполнены. Сферы V2 сохранены только как исходные файлы и не выводятся в V3. Каталог пока без объектов.
+Все 13 оригинальных LIQUID ARTIFACTS интегрированы. Каталог: 605 КБ; HD: 1,81 МБ. Прозрачность и все HD-сцены проверены. Предварительная карта: [checks/artifact-map.html](checks/artifact-map.html).
 
 Технические сведения о видео: [checks/media-v3.json](checks/media-v3.json). Все шесть MP4 полностью декодированы FFmpeg, H.264/yuv420p, 24 fps, без аудио, moov перед mdat. Проверены синтаксис JS и существование буквальных ссылок на ресурсы.
 
@@ -31,4 +31,4 @@ V3 проверена в in-app Chromium через отдельно разре�
 
 Новые генерации не запускались, кредиты Kling не расходуются. Внешние ссылки подразделений сохранены только для PRO, BRANDS и SALES.
 
-Проверенная версия: https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/102dc1060252fbf11e8e7826fbbb8c989f1438fb/index.html
+Проверенная версия: https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/88633a1f0606e1546d6fc08fd7b10438d50423a2/index.html

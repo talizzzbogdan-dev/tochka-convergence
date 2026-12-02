@@ -1,0 +1,236 @@
+[
+  {
+    "id": "pro",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "pro",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "brands",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "brands",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "sales",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "sales",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "data",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "data",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "build",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "build",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "launch",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "launch",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "hold",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "hold",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "hr",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "hr",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "ops",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "ops",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "core",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "core",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "leads",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "leads",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "media",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "media",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "network",
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  },
+  {
+    "id": "network",
+    "size": 1024,
+    "width": 1024,
+    "height": 1024,
+    "alphaMin": 0,
+    "alphaMax": 255,
+    "borderClean": true
+  }
+]

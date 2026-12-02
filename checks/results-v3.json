@@ -1,5 +1,5 @@
 {
-  "checked_commit": "102dc1060252fbf11e8e7826fbbb8c989f1438fb",
+  "checked_commit": "88633a1f0606e1546d6fc08fd7b10438d50423a2",
   "main_baseline": "d2a603fc277926b4cdc6fbe5012cce8e19dc2469",
   "browser": "In-app Chromium 158, macOS; viewport override, not physical phones",
   "functional": {
@@ -12,7 +12,19 @@
     "menu": "open and section navigation passed",
     "contacts": "existing Telegram and mailto verified, no messages sent",
     "signature": "desktop/mobile screenshots, final video time 9.996667; no loop",
-    "no_video": "all three src attributes absent; last-frame poster and contacts accessible"
+    "no_video": "all three src attributes absent; last-frame poster and contacts accessible",
+    "liquid_artifacts": {
+      "catalog_count": 13,
+      "HD_desktop_pass": 13,
+      "HD_mobile_pass": 13,
+      "sizes": [
+        512,
+        1024
+      ],
+      "temporary_clones_after_close": 0,
+      "rapid_back_result": "NETWORK selected and focused",
+      "menu_open_HD_regression": "fixed and verified"
+    }
   },
   "static": {
     "javascript_syntax": "passed",
@@ -25,12 +37,13 @@
     "optimized_desktop_total_bytes": 12112549,
     "reduction_percent": 75.7,
     "mobile_total_bytes": 3918162,
-    "declared_initial_payload_without_video_or_artifacts_bytes": 204609,
-    "payload_note": "Sum of local uncompressed file bytes for HTML, code, fonts, logo and hero poster; not observed network transfer; artifacts not integrated"
+    "declared_initial_payload_without_video_or_artifacts_bytes": 219962,
+    "payload_note": "Sum of local uncompressed initial UI/font/poster files; actual first-screen run made zero artifact requests. Not a network transfer measurement.",
+    "catalog_artifacts_bytes": 605138,
+    "HD_artifacts_bytes": 1814642
   },
   "limitations": [
-    "LIQUID ARTIFACTS archive transfer blocked by DNS; no local archive found",
-    "Original 13 objects and mapping not integrated; cards omit sphere substitutes",
+    "The provisional source-to-division mapping needs user visual review.",
     "No physical Safari, iOS, Android or touch/trackpad tests",
     "No controlled slow-network or real autoplay-denial run",
     "Actual system prefers-reduced-motion not emulated; implementation only",
