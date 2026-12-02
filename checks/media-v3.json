@@ -1,0 +1,86 @@
+{
+  "beyond-the-horizon-mobile.mp4": {
+    "bytes": 1836836,
+    "info": [
+      "Duration: 00:00:10.04, start: 0.000000, bitrate: 1463 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 540x960, 1460 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  },
+  "beyond-the-horizon.mp4": {
+    "bytes": 5819510,
+    "info": [
+      "Duration: 00:00:10.04, start: 0.000000, bitrate: 4636 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1600x902, 4633 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  },
+  "hero-mobile.mp4": {
+    "bytes": 847011,
+    "info": [
+      "Duration: 00:00:05.04, start: 0.000000, bitrate: 1344 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 540x960, 1340 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  },
+  "hero.mp4": {
+    "bytes": 2798302,
+    "info": [
+      "Duration: 00:00:05.04, start: 0.000000, bitrate: 4440 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1600x902, 4436 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  },
+  "immersion-mobile.mp4": {
+    "bytes": 1234315,
+    "info": [
+      "Duration: 00:00:05.04, start: 0.000000, bitrate: 1958 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 540x960, 1955 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  },
+  "immersion.mp4": {
+    "bytes": 3494737,
+    "info": [
+      "Duration: 00:00:05.04, start: 0.000000, bitrate: 5545 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1600x902, 5541 kb/s, 24 fps, 24 tbr, 12288 tbn (default)"
+    ],
+    "atoms": [
+      "ftyp",
+      "moov",
+      "free",
+      "mdat"
+    ],
+    "faststart": true
+  }
+}
