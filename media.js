@@ -106,12 +106,12 @@
   window.addEventListener('resize', measure, { passive: true });
   window.addEventListener('tochka:layout', () => requestAnimationFrame(measure));
   window.addEventListener('tochka:modal', e => {
-    suspended = e.detail.open || document.hidden; document.body.classList.toggle('is-paused', suspended); schedule();
+    suspended = e.detail.open || document.hidden; document.body.classList.toggle('background-paused', e.detail.open); schedule();
   });
   document.fonts?.ready.then(measure);
   document.addEventListener('visibilitychange', () => {
     suspended = document.hidden || !!document.querySelector('dialog[open]');
-    document.body.classList.toggle('is-paused', suspended);
+    document.body.classList.toggle('is-paused', document.hidden);
     if (suspended) choose(null); else schedule();
   });
   window.addEventListener('pagehide', () => choose(null));
