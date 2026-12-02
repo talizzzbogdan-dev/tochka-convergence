@@ -1,0 +1,70 @@
+{
+  "commit": "102dc1060252fbf11e8e7826fbbb8c989f1438fb",
+  "results": [
+    {
+      "index": 1,
+      "name": "ТОЧКА.PRO",
+      "closed": true
+    },
+    {
+      "index": 2,
+      "name": "ТОЧКА.BRANDS",
+      "closed": true
+    },
+    {
+      "index": 3,
+      "name": "ТОЧКА.SALES",
+      "closed": true
+    },
+    {
+      "index": 4,
+      "name": "ТОЧКА.DATA",
+      "closed": true
+    },
+    {
+      "index": 5,
+      "name": "ТОЧКА.BUILD",
+      "closed": true
+    },
+    {
+      "index": 6,
+      "name": "ТОЧКА.LAUNCH",
+      "closed": true
+    },
+    {
+      "index": 7,
+      "name": "ТОЧКА.HOLD",
+      "closed": true
+    },
+    {
+      "index": 8,
+      "name": "ТОЧКА.HR",
+      "closed": true
+    },
+    {
+      "index": 9,
+      "name": "ТОЧКА.OPS",
+      "closed": true
+    },
+    {
+      "index": 10,
+      "name": "ТОЧКА.CORE",
+      "closed": true
+    },
+    {
+      "index": 11,
+      "name": "ТОЧКА.LEADS",
+      "closed": true
+    },
+    {
+      "index": 12,
+      "name": "ТОЧКА.MEDIA",
+      "closed": true
+    },
+    {
+      "index": 13,
+      "name": "ТОЧКА.NETWORK",
+      "closed": true
+    }
+  ]
+}

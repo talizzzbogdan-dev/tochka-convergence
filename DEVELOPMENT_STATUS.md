@@ -1,32 +1,71 @@
-# CONVERGENCE V3 / REFINEMENT
+# CONVERGENCE V3 / REFINEMENT — состояние разработки
 
-Status: restored local work; development and browser validation in progress.
+**Не завершено.** Восстановленная V3 сохранена в рабочей ветке, проверена в доступном браузере и доступна для просмотра. Интеграция LIQUID ARTIFACTS заблокирована переносом оригинального архива. Каталог пока отображается без объектов; универсальные сферы не используются как замена.
 
-Baseline main and original convergence-v3: `d2a603fc277926b4cdc6fbe5012cce8e19dc2469`.
-Recovered media saved in convergence-v3: `46e1db003c0714d943136f0c0e1aad50feabdae8`. The restored source files had not previously been pushed. The recovered checkpoint is preserved in the current workspace.
+Рабочая ветка: [convergence-v3](https://github.com/talizzzbogdan-dev/tochka-convergence/tree/convergence-v3).
+Последний проверенный commit исходников: `102dc1060252fbf11e8e7826fbbb8c989f1438fb`.
+Исходный main: `d2a603fc277926b4cdc6fbe5012cce8e19dc2469`.
+[Сравнение с main](https://github.com/talizzzbogdan-dev/tochka-convergence/compare/main...convergence-v3).
+[Проверенный предпросмотр](https://raw.githack.com/talizzzbogdan-dev/tochka-convergence/102dc1060252fbf11e8e7826fbbb8c989f1438fb/index.html).
 
-| Requirement | Status | Current evidence / remaining work |
-| --- | --- | --- |
-| R01 — Оптимизация загрузки | PARTIAL | Three optimized H.264 videos, mobile variants and WebP posters recovered; decode and delivery validation in progress. |
-| R02 — Плавность скролла | PARTIAL | Vertical wheel interception removed locally; browser interaction checks pending. |
-| R03 — Переход IMMERSION | PARTIAL | Scroll seeking and catalog overlap recovered; reverse and slow-seek checks pending. |
-| R04 — Фоны подразделений | BLOCKED | Original LIQUID ARTIFACTS archive found remotely; local transfer blocked by DNS. |
-| R05 — Переходы в подразделения | PARTIAL | Accessible dialogs and reversible reveal recovered; artifact transfer, cancellation of transitions, exact catalog offset restoration and browser history added; browser validation remains pending. |
-| R06 — Анимации заключительных экранов | PARTIAL | ABOUT, THE GATE and SIGNATURE implemented locally; browser review pending. |
-| R07 — Декоративные полоски | PARTIAL | Static motion-marks removed from HTML; actual catalog position retained. Browser check pending. |
-| R08 — Артефакты подразделений | BLOCKED | No replacement images generated. Archive must be transferred before integration and mapping review. |
-| R09 — Окружение каталога | PARTIAL | Raster floor removed; reflection quality review pending. |
-| R10 — Геометрия карточек | PARTIAL | Perspective and edge padding adjusted; responsive measurements pending. |
-| R11 — Композиция ABOUT | PARTIAL | Landscape mask and movement recovered; visual seam review pending. |
-| R12 — Композиция CONTACT | PARTIAL | HERO background replaced by existing THE GATE video and posters; validation pending. |
-| R13 — Финальная сцена | PARTIAL | Original wordmark and SIGNATURE recovered; sequencing and fallback checks pending. |
+Предпросмотр через RawGitHack отдельно разрешён пользователем. Main, production, домен, публичность репозитория не изменялись. Новые изображения/видео не генерировались; кредиты Kling не расходуются.
 
-Resources: HERO 2,798,302 B; IMMERSION 3,494,737 B; THE GATE 5,819,510 B. Desktop total 12,112,549 B. Mobile total 3,918,162 B. Originals preserved in the previous workspace and main history.
+## R01–R13
 
-Validation: app.js and media.js syntax pass; all six optimized videos fully decode. H.264/yuv420p, 24 fps, no audio, faststart confirmed for all six. Literal asset paths exist. First and final THE GATE posters inspected and match the supplied opening walls / open horizon. No claimed Safari, Chrome, device, Core Web Vitals or FPS pass yet.
+DONE означает проверку в доступном Chromium; ограничения Safari, физических устройств и профилирования перечислены ниже.
 
-Environment limits: shell network DNS unavailable; local server binding denied; in-app browser blocks file URLs. GitHub connector works. Published V2 loads in the in-app browser. A separate preview must not change production or access without explicit approval.
+| Код и оригинальное требование | Статус | Фактический результат, файлы и проверка | Осталось |
+| --- | --- | --- | --- |
+| R01 — Оптимизация загрузки: уменьшить вес, убрать избыточные загрузки, приоритет и lazy loading | PARTIAL | Один HERO; подготовленные MP4/mobile/WebP повторно не кодировались. `media.js`, `index.html`, `assets/`. При первом измерении загружен только HERO, остальные два не загружены. Все 6 MP4 декодируются, faststart подтверждён. | Набор артефактов и окончательный бюджет; сопоставимый V2/V3 сетевой профиль. |
+| R02 — Плавность скролла: нативное управление без блокировки | DONE | Удалён wheel preventDefault; нативные вертикальные колёса и якоря. Горизонтальные кнопки, Home/End и переключение режимов работают. `app.js`, `refinement.css`; просмотр каталога и выход к ABOUT/финалу. | Физические трекпад, мышь и сенсорные жесты отдельно не проверены. |
+| R03 — IMMERSION: непрерывный переход к каталогу | PARTIAL | Scroll progress, не более одного незавершённого seek, плавное перекрытие каталога. `media.js`, `refinement.css`. Видео достигает 4.996667 с, ошибок декодирования в прогоне нет. | FPS/latency при быстрых реверсах и на слабых устройствах; аппаратная проверка стабильного fallback. |
+| R04 — Индивидуальные анимированные фоны подразделений | BLOCKED | Существующие сцены и механизм загрузки артефакта/HD сохранены в `app.js`; новые фоны не выдумывались. | Получить и интегрировать 13 оригинальных объектов. |
+| R05 — Пространственное открытие и обратный переход | PARTIAL | Dialog, stagger текста, переход изображения, отмена анимаций, Escape, browser Back, фокус и позиция. `app.js`, `refinement.css`. 13/13 открываются и закрываются; 12 быстрых переключений до NETWORK; Back сохраняет NETWORK. Обычный клик: y 2035.5 → 2035.5. | Фактическое движение оригинального артефакта и HD-сцен после получения коллекции. |
+| R06 — Режиссура ABOUT, CONTACT и завершения | DONE | Проявление ABOUT, scroll-driven THE GATE, последовательная SIGNATURE. `media.js`, `refinement.css`; desktop/mobile снимки и работа контактов. | Окончательная ручная сверка режиссуры пользователем и Safari. |
+| R07 — Убрать бессмысленные motion-marks | DONE | Статичные полоски удалены из HTML. Остался индикатор фактической позиции 01–13. `index.html`, `app.js`; DOM и крайние позиции проверены. | — |
+| R08 — 13 уникальных LIQUID ARTIFACTS без квадратных подложек | BLOCKED | Архив найден в предоставленных материалах, перенос не состоялся из-за DNS. `artifacts.js` явно выключает binding. Сферы V2 сохранены только как исходные файлы и не выводятся. | Проверить ZIP, уникальность/alpha, подготовить 512/1024 WebP, карту соответствия и интеграцию. |
+| R09 — Целостное окружение и отражения реальных карточек | PARTIAL | Raster floor удалён. Отражается сама карточка через box-reflect там, где он поддерживается. `refinement.css`; снимки Chromium. | Отражения с оригинальными объектами, Safari и полная визуальная сверка. |
+| R10 — Геометрия первой/последней карточки | DONE | Конечный отступ рассчитан из ширины карточки и gutter. `refinement.css`. На максимальном scroll desktop: NETWORK x≈78.72…408.67 при 1440; mobile: x=35…333 при 390. Карточка целиком видна. | Полный визуальный проход всех размеров после интеграции объектов. |
+| R11 — ABOUT без горизонтальной границы | DONE | Landscape использует cover и протяжённую маску, без растягивания; движение связано с прокруткой. `refinement.css`, `media.js`. Финальный desktop-снимок просмотрен. | Исходный растровый фрагмент остаётся мягким на большом экране. |
+| R12 — CONTACT на основе нового BEYOND THE HORIZON | DONE | HERO-фон заменён существующим THE GATE и постерами. Telegram/Email сохранены. `index.html`, `media.js`; проверены контакты до завершения и режим без видео. | Реальный отказ autoplay/медленной сети отдельно не воспроизводился. |
+| R13 — THE GATE и SIGNATURE | DONE | Оригинальный wordmark.svg, слоган, CTA, контакты отдельными DOM-элементами. Последний кадр удерживается, loop отсутствует. `index.html`, `media.js`, `refinement.css`; desktop, mobile и no-video. | Финальная пользовательская сверка и Safari. |
 
-Next: obtain the supplied archive and permission for a separate public preview if required; integrate and map the 13 original objects, then complete visual and responsive browser checks. Local server and file URL remain unavailable; no public preview created without permission.
+## Видео и оптимизация
 
-No main changes, production deployment, new image/video generation or Kling credit use.
+| Материал | Оригинал, байт | Подготовленная версия, байт | Уменьшение |
+| --- | ---: | ---: | ---: |
+| HERO | 10 738 473 | 2 798 302 | 73,9% |
+| IMMERSION | 12 472 626 | 3 494 737 | 72,0% |
+| THE GATE | 26 637 253 | 5 819 510 | 78,2% |
+| HERO poster | 1 999 943 | 78 294 | 96,1% |
+
+Три основных видео: **12 112 549 байт**; три мобильных: **3 918 162 байт**. Desktop 1600×902, mobile 540×960, H.264 High/yuv420p, 24 fps, без аудио, moov перед mdat. HERO/IMMERSION ≈5,04 с, THE GATE ≈10,04 с. Проверены полное декодирование и первый/последний кадры THE GATE. Его 5,82 МБ превышают индивидуальный ориентир 3–5 МБ; использован уже подготовленный вариант без повторного сжатия, суммарный бюджет 8–14 МБ соблюдён. Оригиналы сохранены в прежней рабочей папке; HERO/IMMERSION также в истории main.
+
+## Браузерная проверка и реальные показатели
+
+Среда: in-app Chromium 158 на macOS, RawGitHack, без контролируемого сетевого профиля и сброса HTTP-кэша. Это не физический iPhone/Android и не Safari. Данные прогонов относятся к commit в соответствующем JSON; геометрия и повторный проход 13 диалогов — к `102dc106`.
+
+| Прогон | LCP | CLS | Long tasks | Максимальный измеренный Event Timing |
+| --- | ---: | ---: | ---: | ---: |
+| Первое посещение URL V3, 1440×900 | 1348 мс | 0 | 0 | нет данных |
+| Повторное посещение ранней V3, 1440×900 | 116 мс | 0 | 0 | 72 мс |
+| Режим без видео, 390×844 | 272 мс | 0 | 0 | 56 мс |
+| Последний функциональный проход, 1440→390 | 768 мс | 0 | 0 | 152 мс |
+
+Это разные лабораторные прогоны, а не сопоставимый cold-cache benchmark. Event Timing не выдаётся за полевой INP. Cross-origin редиректы и нулевые transferSize не позволяют достоверно суммировать начальный сетевой трафик. Точный бюджет исходных файлов без видео записан отдельно в `checks/results-v3.json`; это не сетевое измерение. V2 performance-инструментации не было, поэтому сравнение V2/V3 ограничено точными весами ресурсов. FPS, GPU, память и Lighthouse не измерены.
+
+HERO проверен на 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 430×932, 390×844, 375×812, 360×800, 375×667: нет горизонтального переполнения, заголовок и CTA помещаются. Полные функциональные прогоны: desktop 1440×900 и мобильные viewport 375/390. Проверены меню, EXPERIENCE/INDEX, все 13 диалогов, Escape, быстрые переходы, Back, фокус, контакты, THE GATE, SIGNATURE и повторное прохождение. Ошибок JavaScript в собранном console log нет. Это не полная проверка каждого экрана на всех десяти размерах.
+
+## Артефакты и ограничения
+
+- LIQUID_ARTIFACTS.zip отсутствует в локальных загрузках и предыдущих сборках. Удалённый оригинал найден; DNS блокирует перенос. Ни одного нового объекта или вымышленного соответствия не создано.
+- Нужен путь к скачанному архиву либо его повторное прикрепление. Затем: проверить 13 исходников, alpha/фон, подготовить две версии, составить карту для пользователя, включить binding и повторить визуальные проверки.
+- Не проведены реальные Safari/iOS/Android, сенсорные жесты, ограничение скорости сети, реальный запрет autoplay и системное prefers-reduced-motion. Поддержка reduced motion есть в JS/CSS, но не отмечена как браузерно проверенная.
+- Реальная прозрачность и масштаб объектов, HD-переходы, отражения с артефактами и соответствие их визуального характера ещё не проверены.
+- При resize уже загруженный видеоресурс сохраняется; мобильный вариант выбирается при новом открытии страницы. Это избегает повторной загрузки при повороте устройства.
+
+## Результаты и следующий шаг
+
+Подробные данные: `checks/media-v3.json`, `checks/results-v3.json`, `checks/divisions-v3.json`, `checks/catalog-edges.json`, `checks/responsive-home.json`, `checks/metrics-v3-*.json`, `checks/console-v3.json`. Скриншоты: `checks/screenshots/` (HERO, IMMERSION, EXPERIENCE, INDEX, ABOUT, THE GATE, SIGNATURE и mobile). Каталожные снимки честно отражают незавершённое состояние без объектов.
+
+Следующий конкретный шаг — получить оригинальный ZIP и завершить R04/R08 и зависимые части R01/R05/R09. Затем повторить визуальный контроль и согласовать карту. Только после этого обсуждать merge/production; отдельного разрешения на них нет.
