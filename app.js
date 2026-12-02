@@ -11,10 +11,10 @@
   const artifact = i => window.TOCHKA_ARTIFACTS?.available ? window.TOCHKA_ARTIFACTS.items[i] : null;
   const orb = i => artifact(i)?.src || 'assets/' + (i % 3 === 0 ? 'sphere.png' : i % 3 === 1 ? 'sphere-quiet.png' : 'sphere-silver.png');
   let active = 0, mode = 'experience', returnFocus = null;
-  let closing = false, transition = null, originScroll = null, historyOwned = false, pendingAfterClose = null, requestedIndex = null, scrollIdle = 0, suppressFocus = false, restoreHistoryScroll = false;
+  let closing = false, transition = null, transferAnimation = null, transferTarget = null, hdTimer = 0, originScroll = null, historyOwned = false, pendingAfterClose = null, requestedIndex = null, scrollIdle = 0, suppressFocus = false, restoreHistoryScroll = false;
   const motion = () => ({duration: reduce.matches ? 0 : 650, easing: 'cubic-bezier(.22,.7,.2,1)'});
   const modalState = () => { const open = !!document.querySelector('dialog[open]'); document.body.classList.toggle('modal-open', open); window.dispatchEvent(new CustomEvent('tochka:modal', {detail:{open}})); };
-  const cancelTransition = () => { transition?.cancel(); transition = null; document.querySelectorAll('.artifact-transfer').forEach(el => el.remove()); };
+  const cancelTransition = () => { transition?.cancel(); transition = null; transferAnimation?.cancel();transferAnimation=null;if(transferTarget)transferTarget.style.visibility='';transferTarget=null;document.querySelectorAll('.artifact-transfer').forEach(el => el.remove()); };
   const gallery = $('.gallery'), panels = $('#panels'), division = $('#division'), menu = $('#menu');
   departments.forEach((d, i) => {
     const b = document.createElement('button');
@@ -40,7 +40,8 @@
   });
   const panelEls = $$('.panel');
   const nearby = new IntersectionObserver(entries => entries.forEach(e => { if (!e.isIntersecting) return; const img = $('img[data-src]',e.target); if(img){img.src=img.dataset.src;delete img.dataset.src;} nearby.unobserve(e.target); }), {root:gallery,rootMargin:'0px 60%'});
-  panelEls.forEach(p => nearby.observe(p));
+  const catalogApproach=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){panelEls.forEach(p=>nearby.observe(p));catalogApproach.disconnect();}},{rootMargin:'60% 0px'});
+  catalogApproach.observe($('#ecosystem'));
   function setActive(i, scroll = true) {
     active = Math.max(0, Math.min(12, i));
     panelEls.forEach((p, j) => { p.classList.toggle('active', j === active); p.setAttribute('aria-current', j === active ? 'true' : 'false'); });
@@ -96,8 +97,15 @@
     $('.division-number').textContent=`[ ${d.num} / 13 ]`;
     const artEl=$('.division-art');artEl.getAnimations({subtree:true}).forEach(a=>a.cancel());
     artEl.replaceChildren();artEl.className='division-art '+(artifact(i)?'artifact-scene':i===11?'media-art':'neutral-art');
-    artEl.style.setProperty('--artifact-turn',`${(i%5-2)*2}deg`);
-    if(artifact(i)){const img=new Image();img.src=artifact(i).src;img.alt='';img.className='division-artifact';artEl.append(img);const hd=new Image();hd.src=artifact(i).hd;hd.decode().then(()=>{if(active===i&&division.open)img.src=hd.src;}).catch(()=>{});}
+    const scene=artifact(i)?.scene;
+    artEl.style.setProperty('--artifact-turn',`${scene?.turn||0}deg`);
+    artEl.style.setProperty('--artifact-scale',String(scene?.scale||1));
+    artEl.style.setProperty('--scene-x',`${scene?.x||72}%`);artEl.style.setProperty('--scene-y',`${scene?.y||54}%`);
+    artEl.style.setProperty('--artifact-offset',`${((scene?.y||54)-54)*3}px`);
+    $('.division-scene').dataset.department=d.id;
+    clearTimeout(hdTimer);
+    if(artifact(i)){const img=new Image();img.src=artifact(i).src;img.alt='';img.className='division-artifact';img.width=1024;img.height=1024;artEl.append(img);
+      hdTimer=setTimeout(()=>{if(active!==i||!division.open||closing)return;const hd=new Image();hd.src=artifact(i).hd;hd.decode().then(()=>{if(active===i&&division.open&&img.isConnected)img.src=hd.src;}).catch(()=>{});},180);}
     $('.division-copy').getAnimations({subtree:true}).forEach(a=>a.cancel());
     if(!reduce.matches)$('.division-copy').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.7,.2,1)'});
     // Only the three previously published, established destinations are linked.
@@ -112,14 +120,16 @@
   // The dialog keeps native focus trapping; only the visual artifact crosses space.
   function flyArtifact(source, target, reverse=false) {
     if(reduce.matches || !source || !target || !source.complete || !target.complete) return;
-    const from=source.getBoundingClientRect(),to=target.getBoundingClientRect();
+    const contentRect=img=>{const b=img.getBoundingClientRect(),ratio=img.naturalWidth/img.naturalHeight||1,w=Math.min(b.width,b.height*ratio),h=w/ratio;return {left:b.left+(b.width-w)/2,top:b.top+(b.height-h)/2,width:w,height:h,bottom:b.top+(b.height+h)/2};};
+    const from=contentRect(source),to=contentRect(target);
     if(from.width<1||to.width<1||from.bottom<0||from.top>innerHeight)return;
     const clone=source.cloneNode();clone.className='artifact-transfer';clone.alt='';
     Object.assign(clone.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
     division.append(clone);
     const delta=`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`;
-    target.style.visibility='hidden';
-    const animation=clone.animate(reverse?[{transform:'none',opacity:1},{transform:delta,opacity:.2}]:[{transform:delta,opacity:.9},{transform:'none',opacity:1}],motion());
+    target.style.visibility='hidden';transferTarget=target;
+    const animation=clone.animate(reverse?[{transform:'none',opacity:1},{transform:delta,opacity:.2}]:[{transform:delta,opacity:.9},{transform:'none',opacity:1}],{...motion(),duration:reverse?420:650});
+    transferAnimation=animation;
     animation.finished.catch(()=>{}).finally(()=>{clone.remove();target.style.visibility='';});
   }
   function openDivision(i, source) {
@@ -134,14 +144,15 @@
     const scene=$('.division-scene');
     if(!reduce.matches){
       transition=scene.animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],motion());
-      flyArtifact(source?.querySelector('img'),$('.division-artifact'));
+      const targetArtifact=$('.division-artifact'),sourceArtifact=source?.querySelector('img');
+      if(targetArtifact)targetArtifact.decode().then(()=>{if(division.open&&active===i&&!closing)flyArtifact(sourceArtifact,targetArtifact);}).catch(()=>{});
       $$('.division-copy> *').forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{...motion(),delay:90+j*70,fill:'backwards'}));
     }
     $('#division-back').focus({preventScroll:true});
   }
   async function closeDivision(fromHistory=false,after) {
     if(closing||!division.open)return;
-    closing=true;cancelTransition();
+    closing=true;clearTimeout(hdTimer);cancelTransition();
     const target=mode==='index'?$$('.index-item')[active]:panelEls[active];
     // Align only when the user switched divisions. Otherwise preserve the exact catalog offset.
     if(originScroll&&active!==originScroll.index&&mode==='experience'){requestedIndex=active;gallery.scrollLeft=panelEls[active].offsetLeft;}

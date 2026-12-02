@@ -29,7 +29,7 @@
 .about-copy>div,.about-description{opacity:1;transform:none}
 @media(prefers-reduced-motion:no-preference){.about:not(.is-visible) .about-copy>div,.about:not(.is-visible) .about-description{opacity:0;transform:translateY(25px)}.about-copy>div{transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease)}.about-description{transition:opacity .9s .18s var(--motion-ease),transform .9s .18s var(--motion-ease)}}
 dialog[open]{animation:none}.division-art{transition:opacity .4s ease}
-.division-art.artifact-scene{background:radial-gradient(ellipse at 65% 58%,#123b6e4a,transparent 65%);mask-image:none;display:flex;align-items:center;justify-content:flex-end;padding-right:4vw}
+.division-art.artifact-scene{background:radial-gradient(ellipse at var(--scene-x,72%) var(--scene-y,54%),#123b6e4a,transparent 65%);mask-image:none;display:flex;align-items:center;justify-content:flex-end;padding-right:4vw}
 .division-artifact{width:55%;height:85%;object-fit:contain;animation:division-float 10s ease-in-out infinite;transform:rotate(var(--artifact-turn,0deg))}
 .artifact-transfer{position:fixed;object-fit:contain;pointer-events:none;z-index:20;transform-origin:top left;mix-blend-mode:normal;filter:none;border-radius:0}
 .division-copy{z-index:2}.division-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050505a0,transparent 65%);z-index:-1;pointer-events:none}
@@ -57,7 +57,7 @@ html{scrollbar-gutter:stable;scroll-behavior:auto}body{overflow-x:clip}
 .signature-tagline{opacity:clamp(0,calc((var(--signature,0) - .2)*1.6),1)}
 .signature nav,.signature>.outline-button{opacity:clamp(0,calc((var(--signature,0) - .4)*2),1)}
 @keyframes artifact-float{0%,100%{transform:skewX(9deg) translateY(0)}50%{transform:skewX(9deg) translateY(-7px)}}
-@keyframes division-float{0%,100%{transform:translateY(0) rotate(var(--artifact-turn,0deg))}50%{transform:translateY(-13px) rotate(calc(var(--artifact-turn,0deg) + 1deg))}}
+@keyframes division-float{0%,100%{transform:translateY(var(--artifact-offset,0px)) rotate(var(--artifact-turn,0deg)) scale(var(--artifact-scale,1))}50%{transform:translateY(calc(var(--artifact-offset,0px) - 13px)) rotate(calc(var(--artifact-turn,0deg) + 1deg)) scale(var(--artifact-scale,1))}}
 @media(max-width:1000px){.gallery{padding-inline:70px;scroll-padding-inline:70px}}
 @media(max-width:760px){
  .immersion{height:190svh}.ecosystem{margin-top:-55svh;mask-image:linear-gradient(transparent,#000 5%)}
@@ -66,7 +66,7 @@ html{scrollbar-gutter:stable;scroll-behavior:auto}body{overflow-x:clip}
  .panel,.panel.active{transform:none;width:calc(100vw - 92px);flex-basis:calc(100vw - 92px);background:linear-gradient(145deg,#23374ca0,#080c12 50%,#030507)}
  .panel-content,.panel-num,.panel-orb{transform:none}.panel:after{transform:scaleY(-1);height:30px}
  .panel-orb{top:auto;bottom:9%;width:60%;left:20%;opacity:.85!important}
- .panel-orb.is-artifact{top:auto;bottom:5%;left:12%;width:76%;height:54%;max-height:270px;opacity:1!important;animation:none!important}
+ .panel-orb.is-artifact{top:auto;bottom:5%;left:12%;width:76%;height:42%;max-height:270px;opacity:1!important;animation:none!important}
  .panel-open{margin-top:18px}.about-art{height:34%;background-size:auto 100%;mask-image:linear-gradient(transparent,#000 45%)}
  .division-art.artifact-scene{padding:0 12px 0;align-items:flex-end;justify-content:center;opacity:.95}
  .division-artifact{width:90%;height:50%;max-height:420px;animation:none}
