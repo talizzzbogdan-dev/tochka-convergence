@@ -11,7 +11,7 @@
   const artifact = i => window.TOCHKA_ARTIFACTS?.available ? window.TOCHKA_ARTIFACTS.items[i] : null;
   const orb = i => artifact(i)?.src || 'assets/' + (i % 3 === 0 ? 'sphere.png' : i % 3 === 1 ? 'sphere-quiet.png' : 'sphere-silver.png');
   let active = 0, mode = 'experience', returnFocus = null;
-  let closing = false, transition = null, originScroll = null, historyOwned = false, pendingAfterClose = null, requestedIndex = null, scrollIdle = 0;
+  let closing = false, transition = null, originScroll = null, historyOwned = false, pendingAfterClose = null, requestedIndex = null, scrollIdle = 0, suppressFocus = false, restoreHistoryScroll = false;
   const motion = () => ({duration: reduce.matches ? 0 : 650, easing: 'cubic-bezier(.22,.7,.2,1)'});
   const modalState = () => { const open = !!document.querySelector('dialog[open]'); document.body.classList.toggle('modal-open', open); window.dispatchEvent(new CustomEvent('tochka:modal', {detail:{open}})); };
   const cancelTransition = () => { transition?.cancel(); transition = null; document.querySelectorAll('.artifact-transfer').forEach(el => el.remove()); };
@@ -23,13 +23,15 @@
     b.setAttribute('aria-label', `Открыть ТОЧКА.${d.name} — ${short[i]}`);
     b.innerHTML = `<span class="panel-num">${d.num} / 13</span><img class="panel-orb${artifact(i)?' is-artifact':''}" data-src="${orb(i)}" alt="" width="512" height="512" decoding="async" draggable="false"><span class="panel-content"><span class="panel-name">ТОЧКА.${d.name}</span><span class="panel-summary">${short[i]}</span><span class="panel-open" aria-hidden="true">Открыть направление ⟶</span></span>`;
     b.addEventListener('click', () => { if (!drag.moved) openDivision(i, b); });
-    b.addEventListener('focus', () => setActive(i, false));
+    b.addEventListener('focus', () => {if(!suppressFocus&&!division.open&&!closing)setActive(i,false);});
+    if(!artifact(i))b.querySelector('img')?.remove();
     panels.append(b);
     const entry = document.createElement('button');
     entry.className = 'index-item'; entry.dataset.department = d.id;
     entry.innerHTML = `<img class="${artifact(i)?'is-artifact':''}" src="${orb(i)}" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>ТОЧКА.${d.name}</strong><small>${labels[i]}</small></span><span class="item-arrow" aria-hidden="true">⟶</span>`;
     entry.setAttribute('aria-label', `${d.num} — ТОЧКА.${d.name}. ${short[i]}. Открыть`);
     entry.addEventListener('click', () => openDivision(i, entry));
+    if(!artifact(i))entry.querySelector('img')?.remove();
     $('#index-grid').append(entry);
     const item = document.createElement('button');
     item.innerHTML = `<small>${d.num}</small>ТОЧКА.${d.name}`;
@@ -142,15 +144,15 @@
     closing=true;cancelTransition();
     const target=mode==='index'?$$('.index-item')[active]:panelEls[active];
     // Align only when the user switched divisions. Otherwise preserve the exact catalog offset.
-    if(originScroll&&active!==originScroll.index&&mode==='experience')gallery.scrollLeft=panelEls[active].offsetLeft;
+    if(originScroll&&active!==originScroll.index&&mode==='experience'){requestedIndex=active;gallery.scrollLeft=panelEls[active].offsetLeft;}
     const destination=target?.querySelector('img'),source=$('.division-artifact');
     if(!reduce.matches){
       flyArtifact(destination,source,true);
       transition=$('.division-scene').animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],{...motion(),duration:420});
       await transition.finished.catch(()=>{});
     }
-    division.close();closing=false;cancelTransition();
-    if(historyOwned&&!fromHistory){historyOwned=false;pendingAfterClose=after||null;history.back();}
+    suppressFocus=true;division.close();closing=false;cancelTransition();
+    if(historyOwned&&!fromHistory){historyOwned=false;pendingAfterClose=after||null;restoreHistoryScroll=true;history.back();}
     else {historyOwned=false;after?.();}
   }
   $('#division-back').onclick=()=>closeDivision();
@@ -161,7 +163,7 @@
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();populateDivision(active+(e.key==='ArrowRight'?1:-1));}
   });
   window.addEventListener('popstate',e=>{
-    if(!division.open&&originScroll)window.scrollTo({top:originScroll.y,behavior:'instant'});
+    if(restoreHistoryScroll&&originScroll){restoreHistoryScroll=false;window.scrollTo({top:originScroll.y,behavior:'instant'});}
     if(pendingAfterClose){const callback=pendingAfterClose;pendingAfterClose=null;callback();return;}
     if(division.open){if(Number.isInteger(e.state?.tochkaDivision))populateDivision(e.state.tochkaDivision);else closeDivision(true);}
     else if(Number.isInteger(e.state?.tochkaDivision)){historyOwned=true;openDivision(e.state.tochkaDivision);}
@@ -172,6 +174,7 @@
     if(originScroll&&active===originScroll.index)gallery.scrollLeft=originScroll.x;
     const target=returnFocus?.matches('.panel,.index-item')?(mode==='index'?$$('.index-item')[active]:panelEls[active]):returnFocus;
     target?.focus({preventScroll:true});
+    requestAnimationFrame(()=>{suppressFocus=false;});
   });
   function openMenu(){menu.showModal();modalState();$('.menu-toggle').setAttribute('aria-expanded','true');$('.menu-close').focus();}
   function closeMenu(){menu.close();}

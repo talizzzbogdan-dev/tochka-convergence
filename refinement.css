@@ -14,6 +14,8 @@
 .panel.active{transform:skewX(-9deg) rotateY(-5deg) scale(1.015)}
 .panel:after{content:'';position:absolute;left:2px;right:2px;top:calc(100% + 8px);height:45px;background:linear-gradient(180deg,#4978aa35,transparent),linear-gradient(90deg,transparent 3%,#a7c7f84d 5%,transparent 7%,transparent 92%,#a7c7f83d 95%,transparent);transform:scaleY(-1) skewX(9deg);opacity:.28;pointer-events:none;mask-image:linear-gradient(transparent,#000);border-radius:8px;transition:opacity .6s}
 .panel.active:after{opacity:.85}
+.panel:after{display:none}
+@supports(-webkit-box-reflect:below){.panel{-webkit-box-reflect:below 8px linear-gradient(transparent 65%,#ffffff38)}}
 .panel-orb{border-radius:50%;object-fit:contain;filter:brightness(.85);transform:skewX(9deg)}
 .panel-orb.is-artifact{mix-blend-mode:normal;border-radius:0;filter:none;opacity:1;top:7%;left:13%;width:70%;height:44%;aspect-ratio:auto}
 .panel.active .is-artifact{animation:artifact-float 7s ease-in-out infinite}
