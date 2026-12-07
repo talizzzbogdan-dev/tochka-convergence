@@ -10,6 +10,9 @@
   const videos = [hero, flight, gate], positions = {};
   const clamp = x => Math.max(0, Math.min(1, x));
   let scheduled = false, owner = null, suspended = document.hidden, lastGatePoster = '';
+  const seekTimers = new WeakMap(), lastSeek = new WeakMap();
+  const saveData = !!connection?.saveData;
+  const seekInterval = light ? 125 : 65;
 
   function prepare(v) {
     if (v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster;
@@ -18,7 +21,7 @@
   }
   function load(v) {
     prepare(v);
-    if (v.dataset.loaded || reduce.matches || blocked) return;
+    if (v.dataset.loaded || reduce.matches || blocked || saveData) return;
     v.dataset.loaded = 'true';
     v.src = `assets/${v.dataset.media}${light ? '-mobile' : ''}.mp4`;
     v.preload = v === owner ? 'auto' : 'metadata';
@@ -27,21 +30,27 @@
   function choose(v) {
     if (owner === v) return;
     owner = v;
-    videos.forEach(other => { if (other !== v) { other.pause(); other._target = null; } });
+    videos.forEach(other => { if (other !== v) { other.pause(); other._target = null; clearTimeout(seekTimers.get(other)); seekTimers.delete(other); } });
   }
   function play(v) {
-    if (reduce.matches || blocked || suspended || document.hidden || !v.paused || v._playPending || v.error) return;
+    if (reduce.matches || blocked || saveData || suspended || document.hidden || !v.paused || v._playPending || v.error || v.dataset.autoplay === 'blocked') return;
     load(v); v._playPending = true;
     Promise.resolve(v.play()).catch(() => { v.dataset.autoplay = 'blocked'; })
       .finally(() => { v._playPending = false; if (owner !== v || suspended || document.hidden) v.pause(); });
   }
   // At most one outstanding seek. A fast scroll replaces the pending destination.
   function seek(v, progress) {
-    if (reduce.matches || blocked || suspended || document.hidden || v.error) return;
+    if (reduce.matches || blocked || saveData || suspended || document.hidden || v.error) return;
     load(v); v.pause(); v._target = clamp(progress);
     if (!Number.isFinite(v.duration) || v.readyState < 1 || v.seeking) return;
     const desired = Math.min(v.duration - .045, v._target * v.duration);
-    if (Math.abs(v.currentTime - desired) < .065) return;
+    if (Math.abs(v.currentTime - desired) < (light ? .12 : .065)) return;
+    const wait = seekInterval - (performance.now() - (lastSeek.get(v) || 0));
+    if (wait > 0) {
+      if (!seekTimers.has(v)) seekTimers.set(v, setTimeout(() => { seekTimers.delete(v); if (owner === v && v._target != null) seek(v, v._target); }, wait));
+      return;
+    }
+    lastSeek.set(v, performance.now());
     try { v.currentTime = Math.max(0, desired); } catch { v.dataset.seekError = 'true'; }
   }
   videos.forEach(v => {
@@ -67,7 +76,7 @@
     const ending = clamp((y - fp.top) / Math.max(1, fp.height - h));
     const flightVisible = y > ip.top - h * .25 && y < ip.top + ip.height;
     const finaleVisible = y > fp.top - h * .2 && y < fp.top + fp.height;
-    const next = suspended || document.hidden || reduce.matches ? null : flightVisible ? flight : finaleVisible ? gate : y < h * .85 ? hero : null;
+    const next = suspended || document.hidden || reduce.matches || saveData || blocked ? null : flightVisible ? flight : finaleVisible ? gate : y < h * .85 ? hero : null;
     choose(next);
     if (next === hero) play(hero);
     else if (next === flight) seek(flight, immersion);
@@ -95,8 +104,9 @@
     if (!e.isIntersecting) return;
     const v = e.target.querySelector('video');
     if (v) prepare(v);
+    preload.unobserve(e.target);
     if (e.target.id === 'about') {
-      $('.about-art').style.setProperty('--landscape', 'url("assets/about-landscape.png")'); load(gate);
+      $('.about-art').style.setProperty('--landscape', 'url("assets/about-landscape.png")'); prepare(gate);
     }
   }), { rootMargin: '20% 0px', threshold: [0, .01] });
   ['home', 'immersion', 'about', 'contact'].forEach(id => preload.observe($('#' + id)));
