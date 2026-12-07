@@ -4,6 +4,7 @@
   const $ = s => document.querySelector(s);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const portrait = matchMedia('(orientation: portrait) and (max-width: 1024px)');
   const postersOnly = new URLSearchParams(location.search).has('no-video') || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '');
   const scenes = ['#home','#immersion','#contact'].map(s => $(s));
   const videos = scenes.map(s => s.querySelector('video'));
@@ -20,7 +21,7 @@
     for (const v of videos) if (v !== video) v.pause();
     if (!video || video.dataset.failed || (video.id==='gate' && video.ended)) return;
     if (!video.src) {
-      video.src = 'assets/'+video.dataset.media+'-mobile.mp4';
+      video.src = 'assets/'+video.dataset.media+(portrait.matches ? '-mobile' : '')+'.mp4';
       video.preload = 'auto';
     }
     video.play().catch(error=>{if(error?.name==='AbortError'||owner!==video||document.hidden||modal)return;video.dataset.failed='true';video.classList.add('failed');if(video.id==='gate')window.dispatchEvent(new Event('tochka:gate-failed'));});
