@@ -91,3 +91,29 @@ html{scrollbar-gutter:stable;scroll-behavior:auto}body{overflow-x:clip}
  .division-artifact,.panel-orb.is-artifact{animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){.about-copy>div,.about-description{opacity:1!important;transform:none!important}}
+
+/* Fluid: cinematic frames without continuous full-screen compositing. */
+.immersion,.finale{height:100svh;min-height:0}
+.immersion-stage,.finale-stage{position:relative;top:auto}
+.ecosystem{margin-top:0;mask-image:none}
+.ecosystem .frame,.about-art,.division-art{mask-image:none}
+.ecosystem>.frame,.ecosystem .catalog-heading,.ecosystem #experience,.ecosystem #index{opacity:1;transition:none}
+.gallery{perspective:none}
+.panel,.panel.active{-webkit-box-reflect:none;transform-style:flat;transition:border-color .18s,transform .18s}
+.panel.active{box-shadow:none}
+.panel-orb,.panel.active .panel-orb,.division-artifact{animation:none!important;filter:none}
+.hero-motion,.frame{animation:none}
+.hero-copy{animation:none}
+.about-copy>div,.about-description{opacity:1!important;transform:none!important;transition:none}
+.about-art{transform:none;transition:none}
+#contact-options,.signature .outline-button{backdrop-filter:none}
+.signature{position:relative;inset:auto;display:flex;opacity:1;transform:none;transition:none;height:auto;min-height:100svh;background:#050505 url('assets/beyond-last.webp') center/cover no-repeat}
+.signature-logo,.signature-tagline,.signature nav,.signature>.outline-button{opacity:1}
+.finale{height:auto}
+.finale-stage{height:auto;min-height:200svh;overflow:visible}
+.gate-environment,.finale-shade{height:100svh}
+.finale-stage>.frame{bottom:auto;height:calc(100svh - 2 * var(--edge))}
+.finale .contact-copy{position:relative;top:auto;left:auto;padding:clamp(90px,18vh,220px) var(--gutter) 40px;max-width:none;min-height:100svh;opacity:1;transition:none}
+.finale-quick{bottom:24px}
+@media(max-width:760px){.finale .contact-copy{top:auto;padding-top:22vh}.signature{min-height:100svh}.finale-quick{gap:14px}}
+@media(prefers-reduced-motion:reduce){.finale .contact-copy{display:block}.finale{height:auto}}
