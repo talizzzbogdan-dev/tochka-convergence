@@ -20,8 +20,8 @@ const section=$('#contact'),stage=$('.finale-stage'),canvas=$('#gate-canvas'),ct
 const contact=$('.contact-copy'),signature=$('#signature'),quick=$('.finale-quick');
 const clamp=x=>Math.max(0,Math.min(1,x));
 function overlays(p){const a=1-clamp((p-.08)/.23),b=clamp((p-.79)/.17);stage.style.setProperty('--contact-alpha',a);stage.style.setProperty('--sig-alpha',b);stage.style.setProperty('--shade-alpha',Math.max(.18,a,b*.4));contact.inert=a<.15;signature.inert=b<.75;quick.inert=b<.75;}
-overlays(0);
 if(!ctx)return;
+overlays(0);
 document.documentElement.classList.add('gate-enabled');
 const ready=new Map(),pending=new Map(),failed=new Set();let wanted=0,shown=-1,active=false,scheduled=false,modal=false,lastSheet=-1;
 function draw(){
@@ -35,15 +35,16 @@ function draw(){
 function load(i){
   if(i<0||i>9||ready.has(i)||pending.has(i)||failed.has(i)||pending.size>=3)return;
   const img=new Image();pending.set(i,img);img.decoding='async';
-  img.onload=()=>{pending.delete(i);if(Math.abs(i-Math.floor(wanted/8))<=1)ready.set(i,img);if(active){draw();request()}};
-  img.onerror=()=>{pending.delete(i);failed.add(i);if(active)request()};
+  img.onload=()=>{pending.delete(i);if(active&&!document.hidden&&!modal&&Math.abs(i-Math.floor(wanted/8))<=1)ready.set(i,img);if(active&&!document.hidden&&!modal){draw();request()}};
+  img.onerror=()=>{pending.delete(i);failed.add(i);if(active&&!document.hidden&&!modal)request()};
   img.src='assets/gate/sheet-'+String(i+1).padStart(2,'0')+'.webp';
 }
-function request(){const i=Math.floor(wanted/8);for(const k of ready.keys())if(Math.abs(k-i)>1)ready.delete(k);load(i);load(i+1);load(i-1)}
+function request(){if(!active||document.hidden||modal)return;const i=Math.floor(wanted/8);for(const k of ready.keys())if(Math.abs(k-i)>1)ready.delete(k);load(i);load(i+1);load(i-1)}
 function tick(){scheduled=false;if(!active||document.hidden||modal)return;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-section.firstElementChild.offsetHeight);const p=clamp(-rect.top/range);wanted=Math.round(clamp((p-.08)/.78)*79);overlays(p);const i=Math.floor(wanted/8);if(i!==lastSheet){lastSheet=i;request()}draw()}
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(tick)}}
 const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)schedule();else{ready.clear();lastSheet=-1}}, {rootMargin:'250px'});
-observer.observe(section);window.addEventListener('scroll',()=>{if(active)schedule()},{passive:true});window.addEventListener('resize',schedule,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active)schedule()});
-window.addEventListener('tochka:modal',e=>{modal=e.detail.open;if(!modal&&active)schedule()});
+observer.observe(section);
+window.addEventListener('pagehide',()=>{ready.clear();lastSheet=-1});window.addEventListener('pageshow',()=>{if(active)schedule()});window.addEventListener('scroll',()=>{if(active)schedule()},{passive:true});window.addEventListener('resize',schedule,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ready.clear();lastSheet=-1}else if(active)schedule()});
+window.addEventListener('tochka:modal',e=>{modal=e.detail.open;if(modal){ready.clear();lastSheet=-1}else if(active)schedule()});
 })();

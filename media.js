@@ -3,7 +3,6 @@
   // Fluid edition: native playback, no scroll-driven seeking or per-frame scroll work.
   const $ = s => document.querySelector(s);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width:760px)');
   const connection = navigator.connection;
   const postersOnly = new URLSearchParams(location.search).has('no-video') || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '');
   const scenes = ['#home','#immersion','#contact'].map(s => $(s));
@@ -24,7 +23,7 @@
       video.src = 'assets/'+video.dataset.media+'-mobile.mp4';
       video.preload = 'auto';
     }
-    video.play().catch(()=>{video.dataset.failed='true'; video.classList.add('failed');});
+    video.play().catch(error=>{if(error?.name==='AbortError'||owner!==video||document.hidden||modal)return;video.dataset.failed='true';video.classList.add('failed');});
   }
   for (const v of videos) {
     if(v.dataset.poster) v.poster=v.dataset.poster;
