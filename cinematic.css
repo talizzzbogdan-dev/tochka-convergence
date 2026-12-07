@@ -15,27 +15,22 @@
 @keyframes point-dot{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}60%{transform:translate(-50%,-50%) scale(1.8)}100%{transform:translate(-50%,-50%) scale(1)}}
 @keyframes point-halo{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes point-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
-.gate-scroll{display:none}.gate-enabled .gate-scroll{display:block;height:240svh;position:relative;background:#050505}
-.gate-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#050505 url('assets/beyond-first.webp') center/cover no-repeat}
-#gate-canvas{display:block;width:100%;height:100%;object-fit:cover;opacity:0}
-#gate-canvas.drawn{opacity:1}
-.gate-label{position:absolute;left:var(--gutter);bottom:8%;font-size:10px;letter-spacing:.18em;color:#c8ced7;text-shadow:0 1px 5px #000}.gate-label span{opacity:.5}
-@media(max-width:760px){.gate-enabled .gate-scroll{height:200svh}}
-@media(prefers-reduced-motion:reduce){#point-intro{display:none!important}.gate-enabled .gate-scroll{display:none}}
 
-/* One continuous finale: one sticky viewport, one canvas, two overlay states. */
-.gate-enabled #contact{height:290svh;min-height:0}
-.gate-enabled #contact .finale-stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;isolation:isolate}
-.gate-enabled #contact .gate-environment,.gate-enabled #contact .finale-shade{height:100%;inset:0}
-.gate-enabled #contact .gate-environment{z-index:-3}
-.gate-enabled #contact .gate-environment video{display:none}
-#gate-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;object-fit:cover}
-.gate-enabled #gate-canvas{display:block}
-.gate-enabled #contact .contact-copy{position:absolute;top:0;left:0;right:0;min-height:0;padding:clamp(85px,18vh,220px) var(--gutter) 30px;opacity:var(--contact-alpha,1);transform:translateY(calc((1 - var(--contact-alpha,1))*-12px));transition:none;z-index:3}
-.gate-enabled #contact .signature{position:absolute;inset:0;height:100%;min-height:0;background:none;opacity:var(--sig-alpha,0);transform:translateY(calc((1 - var(--sig-alpha,0))*12px));transition:none}
-.gate-enabled #contact .signature-logo,.gate-enabled #contact .signature-tagline,.gate-enabled #contact .signature nav,.gate-enabled #contact .signature>.outline-button{opacity:1}
-.gate-enabled #contact .finale-quick{opacity:var(--sig-alpha,0);pointer-events:none}
-.gate-enabled #contact .finale-quick:not([inert]){pointer-events:auto}
-.gate-enabled #contact .finale-shade{opacity:var(--shade-alpha,1)}
-@media(max-width:760px){.gate-enabled #contact{height:250svh}.gate-enabled #contact .contact-copy{padding-top:18vh}.gate-enabled #contact .signature{padding:65px 25px}}
-@media(prefers-reduced-motion:reduce){.gate-enabled #contact{height:auto}.gate-enabled #contact .finale-stage{position:relative;height:auto;overflow:visible}.gate-enabled #contact .contact-copy,.gate-enabled #contact .signature{position:relative;opacity:1;transform:none;min-height:100svh}.gate-enabled #contact .signature{background:#050505 url('assets/beyond-last.webp') center/cover no-repeat}}
+@media(prefers-reduced-motion:reduce){#point-intro{display:none!important}}
+/* Native cinematic finale, one viewport and one video. */
+.gate-native #contact{height:auto;min-height:0}
+.gate-native #contact .finale-stage{position:relative;top:auto;height:100svh;min-height:0;overflow:hidden;isolation:isolate}
+.gate-native #contact .gate-environment,.gate-native #contact .finale-shade{height:100%;inset:0}
+.gate-native #contact .gate-environment video{display:block;object-fit:cover}
+.gate-native #contact .contact-copy{position:absolute;top:0;left:0;right:0;min-height:0;padding:clamp(85px,18vh,220px) var(--gutter) 30px;opacity:1;transition:opacity .6s ease,transform .6s ease;z-index:3}
+.gate-native #contact .signature{position:absolute;inset:0;height:100%;min-height:0;background:none;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.gate-native #contact .signature-logo,.gate-native #contact .signature-tagline,.gate-native #contact .signature nav,.gate-native #contact .signature>.outline-button{opacity:1}
+.gate-native #contact .finale-quick{opacity:0;pointer-events:none;transition:opacity .8s ease}
+.gate-native #contact .finale-shade{transition:opacity .8s ease}
+.gate-native #contact .signature-visible .contact-copy{opacity:0;transform:translateY(-12px);pointer-events:none}
+.gate-native #contact .signature-visible .signature{opacity:1;transform:none;pointer-events:auto}
+.gate-native #contact .signature-visible .finale-quick{opacity:1;pointer-events:auto}
+.gate-native #contact .signature-visible .finale-shade{opacity:.4}
+@media(max-width:760px){.gate-native #contact .contact-copy{padding-top:18vh}.gate-native #contact .signature{padding:65px 25px}}
+
+.gate-native #contact .signature-visible .gate-environment:has(video.failed){background-image:url('assets/beyond-last.webp')}

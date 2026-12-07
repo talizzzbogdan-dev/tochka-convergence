@@ -7,7 +7,7 @@
   const postersOnly = new URLSearchParams(location.search).has('no-video') || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '');
   const scenes = ['#home','#immersion','#contact'].map(s => $(s));
   const videos = scenes.map(s => s.querySelector('video'));
-  const targets = [scenes[0], scenes[1]];
+  const targets = scenes;
   const videoByTarget = new Map(targets.map((s,i)=>[s,videos[i]]));
   const visibility = new Map();
   let owner = null, modal = false;
@@ -18,12 +18,12 @@
     if (video === owner) return;
     owner = video;
     for (const v of videos) if (v !== video) v.pause();
-    if (!video || video.dataset.failed) return;
+    if (!video || video.dataset.failed || (video.id==='gate' && video.ended)) return;
     if (!video.src) {
       video.src = 'assets/'+video.dataset.media+'-mobile.mp4';
       video.preload = 'auto';
     }
-    video.play().catch(error=>{if(error?.name==='AbortError'||owner!==video||document.hidden||modal)return;video.dataset.failed='true';video.classList.add('failed');});
+    video.play().catch(error=>{if(error?.name==='AbortError'||owner!==video||document.hidden||modal)return;video.dataset.failed='true';video.classList.add('failed');if(video.id==='gate')window.dispatchEvent(new Event('tochka:gate-failed'));});
   }
   for (const v of videos) {
     if(v.dataset.poster) v.poster=v.dataset.poster;
