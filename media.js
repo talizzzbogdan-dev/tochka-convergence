@@ -8,7 +8,7 @@
   const postersOnly = new URLSearchParams(location.search).has('no-video') || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '');
   const scenes = ['#home','#immersion','#contact'].map(s => $(s));
   const videos = scenes.map(s => s.querySelector('video'));
-  const targets = [scenes[0], scenes[1], $('.contact-copy')];
+  const targets = [scenes[0], scenes[1]];
   const videoByTarget = new Map(targets.map((s,i)=>[s,videos[i]]));
   const visibility = new Map();
   let owner = null, modal = false;

@@ -1,0 +1,24 @@
+
+#point-intro{position:fixed;inset:0;z-index:9999;background:#050505;overflow:hidden;color:#f4f5f6;transition:opacity .45s ease}
+#point-intro.leaving{opacity:0;pointer-events:none}
+.point-dot,.point-ring,.point-halo,.point-brand{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.point-dot{width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 12px #d9e9ff;animation:point-dot 1.7s both}
+.point-halo{width:min(80vw,700px);aspect-ratio:1;background:radial-gradient(circle,#8ba6d322,transparent 65%);animation:point-halo 1.8s both}
+.point-ring{width:100px;aspect-ratio:1;border-radius:50%;border:1px solid #b9d2ff40;animation:point-wave 1.4s .25s both}
+.point-ring.second{animation-delay:.5s}
+.point-brand{width:min(58vw,320px);text-align:center;opacity:0;transition:opacity .4s}
+.point-brand img{width:100%;height:auto}.point-brand small{display:block;color:#9096a0;font:9px monospace;letter-spacing:.2em;margin-top:20px}
+#point-intro.ready .point-brand{opacity:1}#point-intro.ready .point-dot{opacity:0;animation:none}
+.point-status{position:absolute;bottom:7%;left:5%;right:5%;display:flex;justify-content:space-between;color:#a5aab4;font:10px monospace;letter-spacing:.12em}
+.point-track{position:absolute;bottom:5%;left:5%;right:5%;height:1px;background:#333}.point-track i{display:block;height:100%;width:100%;background:#c9dfff;transform:scaleX(var(--point,0));transform-origin:left;transition:transform .3s}
+#point-skip{position:absolute;right:5%;top:5%;font-size:12px;color:#a5aab4}
+@keyframes point-dot{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}60%{transform:translate(-50%,-50%) scale(1.8)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes point-halo{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes point-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
+.gate-scroll{display:none}.gate-enabled .gate-scroll{display:block;height:240svh;position:relative;background:#050505}
+.gate-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#050505 url('assets/beyond-first.webp') center/cover no-repeat}
+#gate-canvas{display:block;width:100%;height:100%;object-fit:cover;opacity:0}
+#gate-canvas.drawn{opacity:1}
+.gate-label{position:absolute;left:var(--gutter);bottom:8%;font-size:10px;letter-spacing:.18em;color:#c8ced7;text-shadow:0 1px 5px #000}.gate-label span{opacity:.5}
+@media(max-width:760px){.gate-enabled .gate-scroll{height:200svh}}
+@media(prefers-reduced-motion:reduce){#point-intro{display:none!important}.gate-enabled .gate-scroll{display:none}}
