@@ -16,7 +16,11 @@ if(!seen&&!reduce.matches&&!location.hash){
   timer=setTimeout(finish,3000);$('#point-skip').addEventListener('click',finish,{once:true});
 }
 if(disabled)return;
-const section=$('.gate-scroll'),canvas=$('#gate-canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const section=$('#contact'),stage=$('.finale-stage'),canvas=$('#gate-canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const contact=$('.contact-copy'),signature=$('#signature'),quick=$('.finale-quick');
+const clamp=x=>Math.max(0,Math.min(1,x));
+function overlays(p){const a=1-clamp((p-.08)/.23),b=clamp((p-.79)/.17);stage.style.setProperty('--contact-alpha',a);stage.style.setProperty('--sig-alpha',b);stage.style.setProperty('--shade-alpha',Math.max(.18,a,b*.4));contact.inert=a<.15;signature.inert=b<.75;quick.inert=b<.75;}
+overlays(0);
 if(!ctx)return;
 document.documentElement.classList.add('gate-enabled');
 const ready=new Map(),pending=new Map(),failed=new Set();let wanted=0,shown=-1,active=false,scheduled=false,modal=false,lastSheet=-1;
@@ -36,7 +40,7 @@ function load(i){
   img.src='assets/gate/sheet-'+String(i+1).padStart(2,'0')+'.webp';
 }
 function request(){const i=Math.floor(wanted/8);for(const k of ready.keys())if(Math.abs(k-i)>1)ready.delete(k);load(i);load(i+1);load(i-1)}
-function tick(){scheduled=false;if(!active||document.hidden||modal)return;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-section.firstElementChild.offsetHeight);wanted=Math.max(0,Math.min(79,Math.round(-rect.top/range*79)));const i=Math.floor(wanted/8);if(i!==lastSheet){lastSheet=i;request()}draw()}
+function tick(){scheduled=false;if(!active||document.hidden||modal)return;const rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-section.firstElementChild.offsetHeight);const p=clamp(-rect.top/range);wanted=Math.round(clamp((p-.08)/.78)*79);overlays(p);const i=Math.floor(wanted/8);if(i!==lastSheet){lastSheet=i;request()}draw()}
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(tick)}}
 const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)schedule();else{ready.clear();lastSheet=-1}}, {rootMargin:'250px'});
 observer.observe(section);window.addEventListener('scroll',()=>{if(active)schedule()},{passive:true});window.addEventListener('resize',schedule,{passive:true});
