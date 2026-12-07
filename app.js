@@ -38,7 +38,8 @@
     item.addEventListener('click', () => { closeMenu(); openDivision(i, $('.menu-toggle')); });
     $('#menu-divisions').append(item);
   });
-  const panelEls = $$('.panel');
+  const panelEls = $('.panel');
+  const indexImages = new IntersectionObserver(entries => entries.forEach(e => { if (!e.isIntersecting) return; const img=e.target; img.src=img.dataset.indexSrc; delete img.dataset.indexSrc; indexImages.unobserve(img); }), {rootMargin:'160px'});
   const nearby = new IntersectionObserver(entries => entries.forEach(e => { if (!e.isIntersecting) return; const img = $('img[data-src]',e.target); if(img){img.src=img.dataset.src;delete img.dataset.src;} nearby.unobserve(e.target); }), {root:gallery,rootMargin:'0px 60%'});
   const catalogApproach=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){panelEls.forEach(p=>nearby.observe(p));catalogApproach.disconnect();}},{rootMargin:'60% 0px'});
   catalogApproach.observe($('#ecosystem'));
@@ -54,7 +55,7 @@
     mode = next;
     const isIndex = mode === 'index';
     $('#experience').hidden = isIndex; $('#index').hidden = !isIndex;
-    if(isIndex)$$('img[data-index-src]',$('#index')).forEach(img=>{img.src=img.dataset.indexSrc;delete img.dataset.indexSrc;});
+    if(isIndex)$('img[data-index-src]',$('#index')).forEach(img=>indexImages.observe(img));
     $('#ecosystem').classList.toggle('is-index', isIndex);
     $('#ecosystem-title').textContent = isIndex ? 'Все направления' : 'Экосистема ТОЧКИ';
     $('#catalog-description').textContent = isIndex ? 'Полный список подразделений экосистемы' : '13 направлений, которые усиливают друг друга';
@@ -106,8 +107,8 @@
     artEl.style.setProperty('--artifact-offset',`${((scene?.y||54)-54)*3}px`);
     $('.division-scene').dataset.department=d.id;
     clearTimeout(hdTimer);
-    if(artifact(i)){const img=new Image();img.src=artifact(i).src;img.alt='';img.className='division-artifact';img.width=1024;img.height=1024;artEl.append(img);
-      hdTimer=setTimeout(()=>{if(active!==i||!division.open||closing)return;const hd=new Image();hd.src=artifact(i).hd;hd.decode().then(()=>{if(active===i&&division.open&&img.isConnected)img.src=hd.src;}).catch(()=>{});},180);}
+    if(artifact(i)){const img=new Image();img.decoding='async';img.src=artifact(i).src;img.alt='';img.className='division-artifact';img.width=1024;img.height=1024;artEl.append(img);
+      hdTimer=setTimeout(()=>{if(active!==i||!division.open||closing||navigator.connection?.saveData)return;const hd=new Image();hd.decoding='async';hd.src=artifact(i).hd;hd.decode().then(()=>{if(active===i&&division.open&&img.isConnected)img.src=hd.src;}).catch(()=>{});},180);}
     $('.division-copy').getAnimations({subtree:true}).forEach(a=>a.cancel());
     if(!reduce.matches)$('.division-copy').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,.7,.2,1)'});
     // Only the three previously published, established destinations are linked.
@@ -121,7 +122,7 @@
   }
   // The dialog keeps native focus trapping; only the visual artifact crosses space.
   function flyArtifact(source, target, reverse=false) {
-    if(reduce.matches || !source || !target || !source.complete || !target.complete) return;
+    if(reduce.matches || matchMedia('(max-width:760px)').matches || !source || !target || !source.complete || !target.complete || !source.naturalWidth || !target.naturalWidth) return;
     const contentRect=img=>{const b=img.getBoundingClientRect(),ratio=img.naturalWidth/img.naturalHeight||1,w=Math.min(b.width,b.height*ratio),h=w/ratio;return {left:b.left+(b.width-w)/2,top:b.top+(b.height-h)/2,width:w,height:h,bottom:b.top+(b.height+h)/2};};
     const from=contentRect(source),to=contentRect(target);
     if(from.width<1||to.width<1||from.bottom<0||from.top>innerHeight)return;
@@ -205,6 +206,6 @@
   const params=new URLSearchParams(location.search);
   if(params.get('mode')==='index')setMode('index');
   if(params.has('division')){const i=departments.findIndex(d=>d.id===params.get('division'));if(i>=0)openDivision(i);}
-  window.addEventListener('resize',()=>setActive(active,false));
+  let resizeTimer; window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>setActive(active,false),120);},{passive:true});
   window.TOCHKA={departments,get active(){return active;},get mode(){return mode;},setMode,select:setActive,openDivision,openContact};
 })();
