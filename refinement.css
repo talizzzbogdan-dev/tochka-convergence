@@ -82,3 +82,12 @@ html{scrollbar-gutter:stable;scroll-behavior:auto}body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.immersion{height:100svh}.ecosystem{margin-top:0;mask-image:none}.ecosystem>.frame,.ecosystem .catalog-heading,.ecosystem #experience,.ecosystem #index{opacity:1}.finale{height:100svh}.gate-environment{background-image:url('assets/beyond-last.webp')}.signature{opacity:1;transform:none}.finale .contact-copy{display:none}.signature[inert]{pointer-events:auto}.about-art{transform:none}.panel-orb,.division-artifact{animation:none!important}}
 @media(max-width:1000px){.gallery{--gallery-gutter:70px;--panel-width:220px}}
 @media(max-width:760px){.gallery{--gallery-gutter:35px;--panel-width:calc(100vw - 92px)}.panels{padding-right:max(0px,calc(100vw - var(--panel-width) - 2 * var(--gallery-gutter)))}}
+
+/* Performance pass: preserve layout and assets; reduce compositor overhead on touch devices. */
+@media(max-width:760px), (pointer:coarse){
+ .panel{-webkit-box-reflect:none}
+ .signature .outline-button{backdrop-filter:none;background:#03070cbb}
+ .gallery{perspective:none}
+ .division-artifact,.panel-orb.is-artifact{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){.about-copy>div,.about-description{opacity:1!important;transform:none!important}}
