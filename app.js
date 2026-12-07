@@ -38,7 +38,7 @@
     item.addEventListener('click', () => { closeMenu(); openDivision(i, $('.menu-toggle')); });
     $('#menu-divisions').append(item);
   });
-  const panelEls = $('.panel');
+  const panelEls = $$('.panel');
   const indexImages = new IntersectionObserver(entries => entries.forEach(e => { if (!e.isIntersecting) return; const img=e.target; img.src=img.dataset.indexSrc; delete img.dataset.indexSrc; indexImages.unobserve(img); }), {rootMargin:'160px'});
   const nearby = new IntersectionObserver(entries => entries.forEach(e => { if (!e.isIntersecting) return; const img = $('img[data-src]',e.target); if(img){img.src=img.dataset.src;delete img.dataset.src;} nearby.unobserve(e.target); }), {root:gallery,rootMargin:'0px 60%'});
   const catalogApproach=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){panelEls.forEach(p=>nearby.observe(p));catalogApproach.disconnect();}},{rootMargin:'60% 0px'});
@@ -55,7 +55,7 @@
     mode = next;
     const isIndex = mode === 'index';
     $('#experience').hidden = isIndex; $('#index').hidden = !isIndex;
-    if(isIndex)$('img[data-index-src]',$('#index')).forEach(img=>indexImages.observe(img));
+    if(isIndex)$$('img[data-index-src]',$('#index')).forEach(img=>indexImages.observe(img));
     $('#ecosystem').classList.toggle('is-index', isIndex);
     $('#ecosystem-title').textContent = isIndex ? 'Все направления' : 'Экосистема ТОЧКИ';
     $('#catalog-description').textContent = isIndex ? 'Полный список подразделений экосистемы' : '13 направлений, которые усиливают друг друга';
