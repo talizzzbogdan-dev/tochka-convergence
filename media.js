@@ -8,12 +8,14 @@
   const postersOnly = new URLSearchParams(location.search).has('no-video') || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '');
   const scenes = ['#home','#immersion','#contact'].map(s => $(s));
   const videos = scenes.map(s => s.querySelector('video'));
+  const targets = [scenes[0], scenes[1], $('.contact-copy')];
+  const videoByTarget = new Map(targets.map((s,i)=>[s,videos[i]]));
   const visibility = new Map();
   let owner = null, modal = false;
   function refresh() {
     const next = document.hidden || modal || reduced.matches || postersOnly ? null :
-      scenes.filter(s => (visibility.get(s)||0) >= .35).sort((a,b)=>visibility.get(b)-visibility.get(a))[0] || null;
-    const video = next?.querySelector('video') || null;
+      targets.filter(s => (visibility.get(s)||0) >= .35).sort((a,b)=>visibility.get(b)-visibility.get(a))[0] || null;
+    const video = videoByTarget.get(next) || null;
     if (video === owner) return;
     owner = video;
     for (const v of videos) if (v !== video) v.pause();
@@ -33,7 +35,7 @@
     for(const e of entries) visibility.set(e.target,e.intersectionRatio);
     refresh();
   },{threshold:[0,.35,.6,1]});
-  scenes.forEach(s=>observer.observe(s));
+  targets.forEach(s=>observer.observe(s));
   const about = new IntersectionObserver(entries=>{
     if(entries[0].isIntersecting){
       $('.about-art').style.setProperty('--landscape','url("assets/about-landscape.png")');
