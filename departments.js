@@ -57,7 +57,7 @@ window.TOCHKA_DEPARTMENTS=[
       "hr",
       "ops"
     ],
-    "url": "https://tocchhka.pro/sales/",
+    "url": "https://sales.tocchhka.pro/",
     "services": [
       "Обучение",
       "Отделы продаж",
